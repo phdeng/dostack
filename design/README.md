@@ -1,8 +1,17 @@
-# DoStack 高保真视觉设计稿（v2.4 全页面覆盖）
+# DoStack 高保真视觉设计稿与架构图（v2.5 全覆盖）
 
-本目录包含基于 [dostack.md](../dostack.md)（`v2.4`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的全套 **14 张** 高保真界面设计稿，覆盖 Desktop 与 Mobile 全部核心页面。
+本目录包含基于 [dostack.md](../dostack.md)（`v2.5`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的 **14 张高保真 UI 设计稿** 与 **4 张高保真系统架构图**（共 18 张 2K 视觉资产）。
 
-## 文件清单（14 张）
+## 一、系统与安全架构图（4 张 · `design/diagrams/`）
+
+| 编号 | 文件 | 图表说明 |
+| :---: | :--- | :--- |
+| A1 | [01-functional-architecture.jpeg](./diagrams/01-functional-architecture.jpeg) | 功能与 Melos Monorepo 架构图（四层解耦 + Mobile 零 MCP 隔离边界） |
+| A2 | [02-deployment-topology.jpeg](./diagrams/02-deployment-topology.jpeg) | 部署与网络拓扑图（本机/LAN、Mobile、私有化 Docker + MySQL 8 + PowerSync） |
+| A3 | [03-data-flow-sync.jpeg](./diagrams/03-data-flow-sync.jpeg) | 端到端数据流与同步链路图（Local-First 闭环、离线上传队列、Binlog 实时下推） |
+| A4 | [04-data-security.jpeg](./diagrams/04-data-security.jpeg) | 数据安全与纵深防御架构图（本机/LAN 防护、MCP 治理、云端多租户与备份恢复） |
+
+## 二、高保真 UI 设计稿（14 张）
 
 | 编号 | 文件 | 视图说明 | 主题 | 对应模块 |
 | :---: | :--- | :--- | :---: | :--- |

@@ -62,7 +62,15 @@ Humans manage projects, tasks, bugs, and pull requests across five platforms (Wi
 
 ---
 
-## System Architecture
+## System Architecture & Security Diagrams
+
+| Functional & Monorepo Architecture | Deployment & Network Topology |
+| :---: | :---: |
+| ![Functional Architecture](./design/diagrams/01-functional-architecture.jpeg) | ![Deployment Topology](./design/diagrams/02-deployment-topology.jpeg) |
+
+| End-to-End Data Flow & Sync Pipeline | Data Security & Defense-in-Depth |
+| :---: | :---: |
+| ![Data Flow & Sync](./design/diagrams/03-data-flow-sync.jpeg) | ![Data Security](./design/diagrams/04-data-security.jpeg) |
 
 DoStack uses a **Flutter / Dart Melos Monorepo** with strict dependency isolation between Desktop and Mobile so the mobile app never bundles MCP server or desktop system packages:
 

@@ -62,7 +62,15 @@
 
 ---
 
-## 系统架构与 Monorepo 划分
+## 系统架构、部署、数据流与安全蓝图
+
+| 功能与 Monorepo 架构图 | 部署与网络拓扑图 |
+| :---: | :---: |
+| ![功能架构图](./design/diagrams/01-functional-architecture.jpeg) | ![部署拓扑图](./design/diagrams/02-deployment-topology.jpeg) |
+
+| 端到端数据流与同步链路图 | 数据安全与纵深防御架构图 |
+| :---: | :---: |
+| ![数据流与同步图](./design/diagrams/03-data-flow-sync.jpeg) | ![数据安全架构图](./design/diagrams/04-data-security.jpeg) |
 
 采用 **Flutter / Dart Melos Monorepo**，通过依赖边界严格隔离 Desktop 与 Mobile，确保移动端零 MCP 服务端与桌面系统包依赖：
 
