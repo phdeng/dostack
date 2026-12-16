@@ -4,7 +4,7 @@
 
 [English](./README.md) | **简体中文**
 
-> **当前状态**：设计与架构阶段（`v2.5`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
+> **当前状态**：设计与架构阶段（`v1.0`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
 
 ---
 
@@ -42,7 +42,7 @@
 
 ### Desktop 设置中心与原生系统托盘
 
-| 内嵌 MCP 设置页（v2.4 局域网访问版） | macOS 原生系统托盘常驻菜单 |
+| 内嵌 MCP 设置页（支持局域网访问） | macOS 原生系统托盘常驻菜单 |
 | :---: | :---: |
 | ![Desktop MCP 设置页](./design/03-desktop-mcp-settings-light.jpeg) | ![macOS 系统托盘菜单](./design/09-desktop-system-tray-menu.jpeg) |
 

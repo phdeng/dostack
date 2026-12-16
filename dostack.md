@@ -1,6 +1,6 @@
 # DoStack 產品與技術設計文檔（Design Document）
 
-> **版本**：v2.5（整合「去 AI 味」視覺設計系統、可選局域網 MCP 與 MySQL 8 + PowerSync 私有化雲端同步架構）  
+> **版本**：v1.0（整合「去 AI 味」視覺設計系統、可選局域網 MCP 與 MySQL 8 + PowerSync 私有化雲端同步架構）  
 > **產品定位**：DoStack — *The Project-First, Agent-Ready Todo*（以專案為維度，為 AI Agent 而生的跨平台任務中樞）  
 > **支援平台**：Desktop（Windows、macOS、Ubuntu）｜Mobile（iOS、Android）  
 > **核心技術棧**：Flutter、Dart Monorepo (Melos)、Riverpod、Drift (SQLite WAL + FTS5)、Embedded MCP (Streamable HTTP)

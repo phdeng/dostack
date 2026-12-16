@@ -1,6 +1,6 @@
-# DoStack 高保真视觉设计稿与架构图（v2.5 全覆盖）
+# DoStack 高保真视觉设计稿与架构图（v1.0 全覆盖）
 
-本目录包含基于 [dostack.md](../dostack.md)（`v2.5`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的 **14 张高保真 UI 设计稿** 与 **4 张高保真系统架构图**（共 18 张 2K 视觉资产）。
+本目录包含基于 [dostack.md](../dostack.md)（`v1.0`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的 **14 张高保真 UI 设计稿** 与 **4 张高保真系统架构图**（共 18 张 2K 视觉资产）。
 
 ## 一、系统与安全架构图（4 张 · `design/diagrams/`）
 
@@ -17,7 +17,7 @@
 | :---: | :--- | :--- | :---: | :--- |
 | 01 | [01-desktop-main-light.jpeg](./01-desktop-main-light.jpeg) | Desktop 主工作区 · 项目任务视图 | 纸感白（Light） | `apps/dostack_desktop` |
 | 02 | [02-desktop-main-dark.jpeg](./02-desktop-main-dark.jpeg) | Desktop 主工作区 · 项目任务视图 | 碳墨灰（Dark） | `apps/dostack_desktop` |
-| 03 | [03-desktop-mcp-settings-light.jpeg](./03-desktop-mcp-settings-light.jpeg) | Desktop 设置 · 内嵌 MCP（v2.4 局域网访问版） | 纸感白（Light） | `apps/dostack_desktop/lib/settings/mcp_page.dart` |
+| 03 | [03-desktop-mcp-settings-light.jpeg](./03-desktop-mcp-settings-light.jpeg) | Desktop 设置 · 内嵌 MCP（支持局域网访问） | 纸感白（Light） | `apps/dostack_desktop/lib/settings/mcp_page.dart` |
 | 04 | [04-desktop-search-context-light.jpeg](./04-desktop-search-context-light.jpeg) | Desktop 全局检索浮层（`Cmd+K` FTS5）与项目脉络 | 纸感白（Light） | `apps/dostack_desktop/lib/shell/` |
 | 05 | [05-mobile-dual-screens.jpeg](./05-mobile-dual-screens.jpeg) | Mobile 双屏：Today Focus 列表 + Task Detail / Quick Capture | Light + Dark | `apps/dostack_mobile` |
 | 06 | [06-design-system-spec.jpeg](./06-design-system-spec.jpeg) | DoStack Design System 视觉规范总览（色板、排版、组件、行高） | Light + Dark | `packages/dostack_ui` |
@@ -36,4 +36,5 @@
 3. **细节纠偏**：
    - `12-desktop-trash-restore.jpeg` 右上角顶栏多渲染了一个极小机器人线框图标，编码落地时应移除以严格遵守「去 AI 味」视觉红线。
    - `13-mobile-drawer-project.jpeg` 右机任务行中渲染了色号文字标签（`#2DD4BF` / `#E56B6F`），编码落地时仅保留 `[PR]` / `[BUG]` 语义标签。
-   - `11-desktop-settings-sync-backup.jpeg` 中云同步副标题为旧版选型（`PowerSync + Supabase`），v2.5 已定案为自托管 **MySQL 8 + PowerSync**，编码落地时同步更新文案。
+   - `11-desktop-settings-sync-backup.jpeg` 中云同步副标题为旧版选型（`PowerSync + Supabase`），`v1.0` 已定案为自托管 **MySQL 8 + PowerSync**，编码落地时同步更新文案。
+   - 历史出图画布标题中的草稿迭代号（如 `v2.3` / `v2.4` / `v2.5`）均统一归属为正式设计基线 **`v1.0`**。

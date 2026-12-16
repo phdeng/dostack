@@ -4,7 +4,7 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-> **Status**: Design & Architecture Phase (`v2.5`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
+> **Status**: Design & Architecture Phase (`v1.0`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
 
 ---
 
@@ -42,7 +42,7 @@ Humans manage projects, tasks, bugs, and pull requests across five platforms (Wi
 
 ### Desktop Settings & Native System Tray
 
-| Embedded MCP Settings (v2.4 LAN Access) | macOS System Tray Resident Menu |
+| Embedded MCP Settings (LAN Access) | macOS System Tray Resident Menu |
 | :---: | :---: |
 | ![Desktop MCP Settings](./design/03-desktop-mcp-settings-light.jpeg) | ![Desktop System Tray](./design/09-desktop-system-tray-menu.jpeg) |
 
