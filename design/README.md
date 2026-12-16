@@ -27,3 +27,4 @@
 3. **细节纠偏**：
    - `12-desktop-trash-restore.jpeg` 右上角顶栏多渲染了一个极小机器人线框图标，编码落地时应移除以严格遵守「去 AI 味」视觉红线。
    - `13-mobile-drawer-project.jpeg` 右机任务行中渲染了色号文字标签（`#2DD4BF` / `#E56B6F`），编码落地时仅保留 `[PR]` / `[BUG]` 语义标签。
+   - `11-desktop-settings-sync-backup.jpeg` 中云同步副标题为旧版选型（`PowerSync + Supabase`），v2.5 已定案为自托管 **MySQL 8 + PowerSync**，编码落地时同步更新文案。

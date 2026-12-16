@@ -1,6 +1,6 @@
 # DoStack 產品與技術設計文檔（Design Document）
 
-> **版本**：v2.4（整合「去 AI 味」視覺設計系統與可選局域網 MCP 存取規範）  
+> **版本**：v2.5（整合「去 AI 味」視覺設計系統、可選局域網 MCP 與 MySQL 8 + PowerSync 私有化雲端同步架構）  
 > **產品定位**：DoStack — *The Project-First, Agent-Ready Todo*（以專案為維度，為 AI Agent 而生的跨平台任務中樞）  
 > **支援平台**：Desktop（Windows、macOS、Ubuntu）｜Mobile（iOS、Android）  
 > **核心技術棧**：Flutter、Dart Monorepo (Melos)、Riverpod、Drift (SQLite WAL + FTS5)、Embedded MCP (Streamable HTTP)
@@ -85,10 +85,11 @@ dostack/
 |                           v                            |
 |            Drift AppDatabase (SQLite WAL + FTS5)       |
 +---------------------------+----------------------------+
-                            | 背景增量同步 (PowerSync / Supabase)
+                            | 背景增量同步 (Self-Hosted PowerSync + MySQL 8)
                             v
 +--------------------------------------------------------+
-|        Cloud Sync Backend (可選擴展 Remote MCP)         |
+|  Private Cloud Sync (DoStack Sync API + MySQL 8        |
+|  Binlog/GTID + PowerSync Service，可選擴展 Remote MCP) |
 +---------------------------+----------------------------+
                             |
                             v
@@ -123,7 +124,7 @@ dostack/
 
 ### 4.3 迭代路線圖
 * **v0.1**：`dostack_desktop`（Win / macOS / Ubuntu）完整原生體驗 + 內嵌 MCP（Read-Only 讀取組 4 Tools + 5 Resources）+ 本地匯出備份。
-* **v0.1.5**：接通雲端同步（PowerSync + Supabase），交付 `dostack_mobile`（iOS / Android）。
+* **v0.1.5**：接通私有化雲端同步（**MySQL 8 + Self-Hosted PowerSync**），交付 `dostack_mobile`（iOS / Android）。
 * **v0.2**：開放內嵌 MCP 完整寫入組（Standard Write / Full Access，總計 15 Tools）、回收站還原 UI 與雲端 Remote MCP。
 
 ---
@@ -472,3 +473,43 @@ DoStack 的視覺基準鎖定在 **Things 3、Linear、Zed、Apple Notes** 的�
 | **Ubuntu** | `.deb` / AppImage | 打包需包含 `libayatana-appindicator3-dev` 依賴以支援 GNOME 系統托盤；開機自啟寫入 `~/.config/autostart/dostack.desktop`；若啟用 `ufw` 且開啟局域網 MCP，需放行 `48321/tcp`。 |
 | **iOS** | App Store / TestFlight | 由 `apps/dostack_mobile` 獨立建置，零 MCP 依賴，專注離線秒開與雲端同步。 |
 | **Android** | Google Play / APK | 同 iOS，專注快速記錄、滑動手勢與背景靜默同步。 |
+
+---
+
+## 10. 私有化雲端同步架構（MySQL 8 + Self-Hosted PowerSync）
+
+DoStack 雲端同步採 **完全私有化自託管方案**：直接復用既有的 **MySQL 8** 作為雲端事實來源，搭配開源 **PowerSync Service Open Edition**（`powersync-ja/powersync-service`）與極薄的 **DoStack Sync API** 完成五端離線優先雙向即時同步。
+
+### 10.1 雙向同步鏈路
+
+```text
+[Desktop / Mobile 本地 Drift SQLite]
+   │
+   ├── 1. 上傳本地變更（CRUD Upload Queue）
+   │      ──▶ HTTPS (JWT / Bearer) ──▶ [DoStack Sync API] ──▶ 寫入 [MySQL 8]
+   │                                                                │
+   │                                                 (訂閱 Binlog ROW + GTID)
+   │                                                                ▼
+   └── 2. 增量即時下推（WebSocket Stream）◀──────────── [PowerSync Service]
+```
+
+1. **本地寫入與上傳（Upload）**：用戶或 Desktop 內嵌 MCP 寫入本地 SQLite 後，PowerSync Flutter SDK 自動將變更寫入本地上傳佇列；聯網時批次送往 `DoStack Sync API` 校驗權限並寫入 MySQL 8。
+2. **Binlog 串流與下推（Download）**：PowerSync Service 直接讀取 MySQL 8 的 **Binlog（Row 模式 + GTID）**，依 `sync_rules.yaml` 過濾出對應 `user_id` 的資料分桶（Buckets），透過 WebSocket 毫秒級下推至所有在線設備的本地 SQLite；各端 `tasks_fts` 檢索索引僅在本地由 SQLite Triggers 自動維護，不進 MySQL 8。
+3. **衝突處理**：多端離線同改同一筆任務時，預設依 UTC 毫秒 `updated_at` 採行級／欄位級 **LWW（Last-Write-Wins）** 合併；所有刪除走 `deleted_at` 軟刪除 Tombstone，防止離線資料復活。
+
+### 10.2 MySQL 8 前置配置與雲端表差異
+* **必開參數（`my.cnf`）**：
+  ```ini
+  log_bin = ON
+  binlog_format = ROW
+  binlog_row_image = FULL
+  gtid_mode = ON
+  enforce_gtid_consistency = ON
+  ```
+* **專用複製帳號**：為 PowerSync 建立僅具 `REPLICATION SLAVE`、`REPLICATION CLIENT` 與業務庫 `SELECT` 權限的專用帳號；`DoStack Sync API` 使用獨立讀寫帳號。
+* **多租戶歸屬欄位**：雲端 MySQL 8 業務表（`projects`、`tasks`、`subtasks`、`tags`、`task_tags`、`task_relations`）與本地 SQLite 欄位對齊，主鍵採 `CHAR(36)` 存 UUIDv7，並統一增加 `user_id CHAR(36) NOT NULL` 供 PowerSync Sync Rules 做租戶隔離。
+
+### 10.3 私有化公網部署與安全基線
+* **伺服器資源要求**：排除既有 MySQL 8，額外運行 `PowerSync Service` + `DoStack Sync API`（Docker Compose）僅需 **1 vCPU / 2 GB RAM 起**（推薦 **2 vCPU / 2–4 GB RAM**）。
+* **公網端口與 HTTPS**：僅透過 Caddy / Nginx 反向代理對公網開放單一 **HTTPS** 端口（滿足 iOS ATS 與 Android 安全傳輸規範，避免明文暴露 Token）；MySQL `3306` 與 PowerSync 內部端口嚴禁暴露公網。
+* **鑑權與備份**：所有 Sync API 與 PowerSync WebSocket 連線統一驗證短效 JWT（由 `DoStack Sync API` 簽發並注入 `user_id` Claim）；配合每日 `mysqldump`／快照定時備份。

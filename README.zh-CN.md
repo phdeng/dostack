@@ -4,7 +4,7 @@
 
 [English](./README.md) | **简体中文**
 
-> **当前状态**：设计与架构阶段（`v2.4`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
+> **当前状态**：设计与架构阶段（`v2.5`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
 
 ---
 
@@ -83,7 +83,7 @@ dostack/
 - **UI 与状态流**：Flutter、Riverpod（`StreamProvider` 直接订阅 Drift `.watch()`）
 - **本地存储**：Drift（SQLite `WAL` 模式、UUIDv7 主键、软删除 Tombstone、`FTS5` `trigram` 中英文全文检索）
 - **内嵌 MCP**：Streamable HTTP，默认仅监听 `127.0.0.1:48321/mcp`（Loopback Only），支持在设置页按需开启局域网远程访问，配备私网/CIDR 白名单、恒定时间 Bearer Token 校验、防 DNS Rebinding Origin 校验与失败限流。
-- **跨端同步（规划 v0.1.5）**：PowerSync + Supabase 后台增量同步
+- **私有化云端同步（规划 v0.1.5）**：自托管 **MySQL 8（Binlog ROW + GTID）+ PowerSync Service Open Edition** + 轻量 `DoStack Sync API`，实现五端实时增量同步。
 
 ---
 
@@ -153,7 +153,7 @@ Desktop 设置页内置三大 AI 客户端的一键复制配置（开启局域�
 ## 迭代路线图
 
 - **v0.1**：`dostack_desktop`（Win / macOS / Ubuntu）原生三栏体验 + 系统托盘常驻 + 内嵌 MCP（`Read-Only` 4 Tools + 5 Resources）+ 本地备份导出。
-- **v0.1.5**：接通云端增量同步（PowerSync + Supabase），交付 `dostack_mobile`（iOS / Android）。
+- **v0.1.5**：接通私有化云端增量同步（**MySQL 8 + PowerSync Service Open Edition**），交付 `dostack_mobile`（iOS / Android）。
 - **v0.2**：开放内嵌 MCP 完整写入权限（`Standard Write` / `Full Access`，共 15 Tools）、回收站还原界面与可选云端 Remote MCP。
 
 ---

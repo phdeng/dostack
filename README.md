@@ -4,7 +4,7 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-> **Status**: Design & Architecture Phase (`v2.4`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
+> **Status**: Design & Architecture Phase (`v2.5`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
 
 ---
 
@@ -83,7 +83,7 @@ dostack/
 - **UI & State**: Flutter, Riverpod (`StreamProvider` directly observing Drift `.watch()`)
 - **Local Storage**: Drift (SQLite `WAL` mode, UUIDv7 primary keys, soft-delete tombstones, `FTS5` with `trigram` tokenizer)
 - **Embedded MCP**: Streamable HTTP defaulting to `127.0.0.1:48321/mcp` (Loopback Only), with optional opt-in LAN access (`0.0.0.0:48321` / interface binding) protected by private-network CIDR allowlist, constant-time Bearer Token auth, DNS Rebinding Origin checks, and rate limiting.
-- **Cloud Sync (Planned v0.1.5)**: PowerSync + Supabase incremental background sync
+- **Private Cloud Sync (Planned v0.1.5)**: Self-hosted **MySQL 8 (Binlog ROW + GTID) + PowerSync Service Open Edition** + lightweight `DoStack Sync API` for real-time incremental cross-device sync.
 
 ---
 
@@ -153,7 +153,7 @@ The Desktop MCP settings page generates one-click configs for major AI coding ag
 ## Roadmap
 
 - **v0.1**: `dostack_desktop` (Windows / macOS / Ubuntu) native shell + system tray + Embedded MCP (`Read-Only` 4 Tools + 5 Resources) + local backup export.
-- **v0.1.5**: Cloud sync (PowerSync + Supabase) + `dostack_mobile` (iOS / Android) release.
+- **v0.1.5**: Self-hosted cloud sync (**MySQL 8 + PowerSync Service Open Edition**) + `dostack_mobile` (iOS / Android) release.
 - **v0.2**: Full Embedded MCP write suite (`Standard Write` / `Full Access`, 15 Tools total) + Trash restore UI + optional Remote MCP.
 
 ---
