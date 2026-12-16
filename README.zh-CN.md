@@ -1,0 +1,143 @@
+# DoStack
+
+**以项目为维度、为 AI Agent 而生的跨平台本地优先任务中枢**（*The Project-First, Agent-Ready Todo*）。
+
+[English](./README.md) | **简体中文**
+
+> **当前状态**：设计与架构阶段（`v2.3`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
+
+---
+
+## 为什么做 DoStack？
+
+市面上的 Todo 应用大多是在清单旁边硬塞一个 AI 聊天窗口，而 **DoStack 反过来让结构化的任务工作区成为 AI Agent 的外部大脑（Context Source）**。
+
+人类在五端（Windows、macOS、Ubuntu、iOS、Android）以项目维度高效管理任务、缺陷（Bug）与代码审查（PR）；Codex、Claude Code、Antigravity 等 AI Agent 则通过桌面端内置的本地 MCP 服务实时读取项目脉络并协同维护工作区。
+
+### 核心设计原则
+
+1. **Project-First（项目优先）**：以项目（Project）作为第一公民隔离上下文，每个项目自带 Markdown 脉络文档（`context_md`）与人类可读短代码前缀（如 `APP-12`），兼顾轻量化研发管理与 TodoList 的低门槛。
+2. **Local-First（本地优先）**：以本地 SQLite（WAL 模式 + FTS5 trigram 全文检索）作为唯一事实来源，五端离线秒开、数据完全自主可控。
+3. **Zero-Setup Embedded MCP（开箱即用内嵌 MCP）**：MCP 服务直接内嵌于 Desktop 端并随应用启动（`http://127.0.0.1:48321/mcp`），免装独立 CLI；与 Flutter UI 同进程共享 Drift 实例，AI 写入后界面零延迟自动刷新。
+4. **Agent-Ready & Token-Efficient**：采用渐进式揭露与 Markdown 优先输出，提供 5 个只读 MCP Resources 与 15 支高内聚 Tools，支持三级权限开关（`Read-Only` / `Standard Write` / `Full Access`）与项目白名单隔离。
+5. **去 AI 味工业工具美学**：对标 Things 3 / Linear / Zed，采用纸感白与碳墨灰中性色板、1px 实线发丝分隔线、4–6px 紧凑圆角、原生字体搭配等宽数字元信息，以及左侧栏底部 28px 静音 MCP 状态条。
+
+---
+
+## 高保真视觉设计预览
+
+### Desktop 主工作区（浅色·纸感白 / 深色·碳墨灰）
+
+| 纸感白浅色模式 | 碳墨灰深色模式 |
+| :---: | :---: |
+| ![Desktop 浅色主工作区](./design/01-desktop-main-light.jpeg) | ![Desktop 深色主工作区](./design/02-desktop-main-dark.jpeg) |
+
+### 内嵌 MCP 设置页与全局检索（`Cmd+K`）
+
+| 内嵌 MCP 服务设置页 | 全局 FTS5 检索与项目脉络（`context_md`） |
+| :---: | :---: |
+| ![Desktop MCP 设置页](./design/03-desktop-mcp-settings-light.jpeg) | ![Desktop 全局检索与项目脉络](./design/04-desktop-search-context-light.jpeg) |
+
+### 移动端与视觉规范总览
+
+| iOS 双屏视图（零 MCP 依赖） | DoStack Design System v2.3 |
+| :---: | :---: |
+| ![Mobile 双屏视图](./design/05-mobile-dual-screens.jpeg) | ![视觉设计规范总览](./design/06-design-system-spec.jpeg) |
+
+---
+
+## 系统架构与 Monorepo 划分
+
+采用 **Flutter / Dart Melos Monorepo**，通过依赖边界严格隔离 Desktop 与 Mobile，确保移动端零 MCP 服务端与桌面系统包依赖：
+
+```text
+dostack/
+├── melos.yaml                          # Monorepo 统一脚本（build_runner、l10n、test、build）
+├── packages/
+│   ├── dostack_core/                   # [纯 Dart] Drift Schema (SQLite WAL + FTS5)、DAO、UUIDv7、同步引擎
+│   ├── dostack_ui/                     # [Flutter 共享] 去 AI 味主题、简繁英三语 (l10n)、Riverpod 状态流
+│   └── dostack_mcp_server/             # [纯 Dart] 内嵌 Streamable HTTP MCP Server（5 Resources + 15 Tools）
+└── apps/
+    ├── dostack_desktop/                # [Win / macOS / Ubuntu] 三栏布局、系统托盘常驻、内嵌 MCP
+    └── dostack_mobile/                 # [iOS / Android] 单栏布局、快速速记 FAB、零 MCP 依赖
+```
+
+### 核心技术栈
+
+- **UI 与状态流**：Flutter、Riverpod（`StreamProvider` 直接订阅 Drift `.watch()`）
+- **本地存储**：Drift（SQLite `WAL` 模式、UUIDv7 主键、软删除 Tombstone、`FTS5` `trigram` 中英文全文检索）
+- **内嵌 MCP**：Streamable HTTP，强制仅监听 `127.0.0.1:48321/mcp`，具备 Origin 防护与本地 Bearer Token 校验
+- **跨端同步（规划 v0.1.5）**：PowerSync + Supabase 后台增量同步
+
+---
+
+## 内嵌 MCP 权限矩阵与客户端接入
+
+### 三级权限开关
+
+| 权限级别 | 暴露工具数 | 项目级 Tools（5 支） | 任务级 Tools（10 支） |
+| :--- | :---: | :--- | :--- |
+| **Read-Only（默认）** | `4` | `list_projects`、`get_project` | `query_tasks`、`get_tasks_detail` |
+| **Standard Write** | `11` | 上述 + `create_project`、`update_project` | 上述 + `create_task`、`update_task`、`manage_subtasks`、`manage_task_relations`、`batch_update_tasks` |
+| **Full Access** | `15` | 上述 + `delete_project`、`restore_project` | 上述 + `delete_task`、`restore_task` |
+
+### AI 客户端一键配置
+
+Desktop 设置页内置三大 AI 客户端的一键复制配置：
+
+- **Codex**（`~/.codex/config.toml`）：
+  ```toml
+  [mcp_servers.dostack]
+  url = "http://127.0.0.1:48321/mcp"
+  http_headers = { "Authorization" = "Bearer YOUR_LOCAL_TOKEN" }
+  ```
+
+- **Claude Code**：
+  ```bash
+  claude mcp add --transport http --scope user dostack http://127.0.0.1:48321/mcp \
+    --header "Authorization: Bearer YOUR_LOCAL_TOKEN"
+  ```
+
+- **Antigravity**（`~/.gemini/config/mcp_config.json`）：
+  ```json
+  {
+    "mcpServers": {
+      "dostack": {
+        "serverUrl": "http://127.0.0.1:48321/mcp",
+        "headers": {
+          "Authorization": "Bearer YOUR_LOCAL_TOKEN"
+        }
+      }
+    }
+  }
+  ```
+
+---
+
+## 视觉色板 Token（`DoStackColors`）
+
+| 语义 Token | 浅色模式（纸感白） | 深色模式（碳墨灰） | 使用位置 |
+| :--- | :---: | :---: | :--- |
+| `bgSidebar` | `#F5F5F4` | `#111113` | 左侧项目栏 |
+| `bgCanvas` | `#FFFFFF` | `#161618` | 任务列表与右侧详情区 |
+| `bgHover` | `#EFEFED` | `#202024` | 悬停与选中项微底色 |
+| `borderHairline` | `#E5E5E3` | `#26262A` | 1px 栏间分隔线与边框 |
+| `textPrimary` | `#18181B` | `#ECECEE` | 任务标题与 Markdown 正文 |
+| `textSecondary` | `#71717A` | `#8E8E93` | 元信息、日期与等宽短代码 |
+| `semanticBug` | `#C83232` | `#E56B6F` | 低饱和度 `[BUG]` 语义色 |
+| `semanticPr` | `#0F766E` | `#2DD4BF` | 低饱和度 `[PR]` 语义色 |
+
+---
+
+## 迭代路线图
+
+- **v0.1**：`dostack_desktop`（Win / macOS / Ubuntu）原生三栏体验 + 系统托盘常驻 + 内嵌 MCP（`Read-Only` 4 Tools + 5 Resources）+ 本地备份导出。
+- **v0.1.5**：接通云端增量同步（PowerSync + Supabase），交付 `dostack_mobile`（iOS / Android）。
+- **v0.2**：开放内嵌 MCP 完整写入权限（`Standard Write` / `Full Access`，共 15 Tools）、回收站还原界面与可选云端 Remote MCP。
+
+---
+
+## 相关文档
+
+- [完整产品与技术设计文档（`dostack.md`）](./dostack.md)
+- [高保真设计稿索引与落地备注（`design/README.md`）](./design/README.md)
