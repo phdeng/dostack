@@ -24,25 +24,41 @@
 
 ---
 
-## 高保真视觉设计预览
+## 高保真视觉设计预览（全产品 14 张 2K 设计稿）
 
-### Desktop 主工作区（浅色·纸感白 / 深色·碳墨灰）
+### Desktop 核心工作区
 
-| 纸感白浅色模式 | 碳墨灰深色模式 |
+| 项目任务工作区（纸感白浅色） | 项目任务工作区（碳墨灰深色） |
 | :---: | :---: |
 | ![Desktop 浅色主工作区](./design/01-desktop-main-light.jpeg) | ![Desktop 深色主工作区](./design/02-desktop-main-dark.jpeg) |
 
-### 内嵌 MCP 设置页与全局检索（`Cmd+K`）
-
-| 内嵌 MCP 服务设置页 | 全局 FTS5 检索与项目脉络（`context_md`） |
+| 今日焦点（跨项目逾期 / 今日 / 高优分组） | 项目脉络（`context_md`）与编辑项目弹窗 |
 | :---: | :---: |
-| ![Desktop MCP 设置页](./design/03-desktop-mcp-settings-light.jpeg) | ![Desktop 全局检索与项目脉络](./design/04-desktop-search-context-light.jpeg) |
+| ![Desktop 今日焦点](./design/07-desktop-today-focus-light.jpeg) | ![Desktop 项目脉络与弹窗](./design/08-desktop-project-context-dialog.jpeg) |
 
-### 移动端与视觉规范总览
-
-| iOS 双屏视图（零 MCP 依赖） | DoStack Design System v2.3 |
+| 全局检索浮层（`Cmd+K` FTS5） | 回收站与软删除无损还原（v0.2） |
 | :---: | :---: |
-| ![Mobile 双屏视图](./design/05-mobile-dual-screens.jpeg) | ![视觉设计规范总览](./design/06-design-system-spec.jpeg) |
+| ![Desktop 全局检索与项目脉络](./design/04-desktop-search-context-light.jpeg) | ![Desktop 回收站与还原](./design/12-desktop-trash-restore.jpeg) |
+
+### Desktop 设置中心与原生系统托盘
+
+| 内嵌 MCP 设置页（v2.4 局域网访问版） | macOS 原生系统托盘常驻菜单 |
+| :---: | :---: |
+| ![Desktop MCP 设置页](./design/03-desktop-mcp-settings-light.jpeg) | ![macOS 系统托盘菜单](./design/09-desktop-system-tray-menu.jpeg) |
+
+| 外观主题与简繁英三语即时切换 | 云端同步与本地 SQLite 备份导出 |
+| :---: | :---: |
+| ![Desktop 外观与多语设置](./design/10-desktop-settings-appearance-language.jpeg) | ![Desktop 云端同步与本地备份](./design/11-desktop-settings-sync-backup.jpeg) |
+
+### Mobile 端（零 MCP 依赖）与视觉规范总览
+
+| 今日焦点 & 任务详情 / 快速速记 | 侧边抽屉导航 & 单项目左滑手势 |
+| :---: | :---: |
+| ![Mobile 核心双屏](./design/05-mobile-dual-screens.jpeg) | ![Mobile 抽屉与项目视图](./design/13-mobile-drawer-project.jpeg) |
+
+| 移动端 FTS5 全文检索 & 设置页 | DoStack Design System 视觉规范总览 |
+| :---: | :---: |
+| ![Mobile 检索与设置](./design/14-mobile-search-settings.jpeg) | ![视觉设计规范总览](./design/06-design-system-spec.jpeg) |
 
 ---
 

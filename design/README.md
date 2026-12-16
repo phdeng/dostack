@@ -1,19 +1,29 @@
-# DoStack 高保真视觉设计稿（v2.3）
+# DoStack 高保真视觉设计稿（v2.4 全页面覆盖）
 
-本目录包含基于 [dostack.md](../dostack.md) 第 8 节「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的 6 张高保真界面设计稿。
+本目录包含基于 [dostack.md](../dostack.md)（`v2.4`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的全套 **14 张** 高保真界面设计稿，覆盖 Desktop 与 Mobile 全部核心页面。
 
-## 文件清单
+## 文件清单（14 张）
 
-| 文件 | 视图说明 | 主题 | 对应模块 |
-| :--- | :--- | :---: | :--- |
-| [01-desktop-main-light.jpeg](./01-desktop-main-light.jpeg) | Desktop 主工作区（三栏布局 + 静音 MCP 状态条） | 纸感白（Light） | `apps/dostack_desktop` |
-| [02-desktop-main-dark.jpeg](./02-desktop-main-dark.jpeg) | Desktop 主工作区（三栏布局 + 静音 MCP 状态条） | 碳墨灰（Dark） | `apps/dostack_desktop` |
-| [03-desktop-mcp-settings-light.jpeg](./03-desktop-mcp-settings-light.jpeg) | Desktop 内嵌 MCP 设置页（端点、Token、三级权限、白名单、客户端配置） | 纸感白（Light） | `apps/dostack_desktop/lib/settings/mcp_page.dart` |
-| [04-desktop-search-context-light.jpeg](./04-desktop-search-context-light.jpeg) | Desktop 全局检索浮层（`Cmd+K` FTS5）与项目脉络（`context_md`） | 纸感白（Light） | `apps/dostack_desktop/lib/shell/` |
-| [05-mobile-dual-screens.jpeg](./05-mobile-dual-screens.jpeg) | Mobile 核心双屏（Today Focus 列表 + Task Detail / Quick Capture，零 MCP 元素） | Light + Dark | `apps/dostack_mobile` |
-| [06-design-system-spec.jpeg](./06-design-system-spec.jpeg) | DoStack Design System v2.3 视觉规范总览（色板、排版、组件、行高） | Light + Dark | `packages/dostack_ui` |
+| 编号 | 文件 | 视图说明 | 主题 | 对应模块 |
+| :---: | :--- | :--- | :---: | :--- |
+| 01 | [01-desktop-main-light.jpeg](./01-desktop-main-light.jpeg) | Desktop 主工作区 · 项目任务视图 | 纸感白（Light） | `apps/dostack_desktop` |
+| 02 | [02-desktop-main-dark.jpeg](./02-desktop-main-dark.jpeg) | Desktop 主工作区 · 项目任务视图 | 碳墨灰（Dark） | `apps/dostack_desktop` |
+| 03 | [03-desktop-mcp-settings-light.jpeg](./03-desktop-mcp-settings-light.jpeg) | Desktop 设置 · 内嵌 MCP（v2.4 局域网访问版） | 纸感白（Light） | `apps/dostack_desktop/lib/settings/mcp_page.dart` |
+| 04 | [04-desktop-search-context-light.jpeg](./04-desktop-search-context-light.jpeg) | Desktop 全局检索浮层（`Cmd+K` FTS5）与项目脉络 | 纸感白（Light） | `apps/dostack_desktop/lib/shell/` |
+| 05 | [05-mobile-dual-screens.jpeg](./05-mobile-dual-screens.jpeg) | Mobile 双屏：Today Focus 列表 + Task Detail / Quick Capture | Light + Dark | `apps/dostack_mobile` |
+| 06 | [06-design-system-spec.jpeg](./06-design-system-spec.jpeg) | DoStack Design System 视觉规范总览（色板、排版、组件、行高） | Light + Dark | `packages/dostack_ui` |
+| 07 | [07-desktop-today-focus-light.jpeg](./07-desktop-today-focus-light.jpeg) | Desktop 主工作区 · 今日焦点（逾期 / 今日 / P0-P1 跨项目分组） | 纸感白（Light） | `apps/dostack_desktop/lib/shell/` |
+| 08 | [08-desktop-project-context-dialog.jpeg](./08-desktop-project-context-dialog.jpeg) | Desktop 项目脉络全视图（`context_md`）与编辑项目弹窗 | 纸感白（Light） | `apps/dostack_desktop` |
+| 09 | [09-desktop-system-tray-menu.jpeg](./09-desktop-system-tray-menu.jpeg) | macOS 原生系统托盘常驻菜单（模板图标 + MCP 实时状态） | 原生浅色 | `apps/dostack_desktop/lib/tray/` |
+| 10 | [10-desktop-settings-appearance-language.jpeg](./10-desktop-settings-appearance-language.jpeg) | Desktop 设置 · 外观主题、简繁英三语即时切换与桌面行为 | 纸感白（Light） | `apps/dostack_desktop/lib/settings/` |
+| 11 | [11-desktop-settings-sync-backup.jpeg](./11-desktop-settings-sync-backup.jpeg) | Desktop 设置 · SQLite WAL 状态、云端同步与本地备份导出 | 纸感白（Light） | `apps/dostack_desktop/lib/settings/` |
+| 12 | [12-desktop-trash-restore.jpeg](./12-desktop-trash-restore.jpeg) | Desktop 回收站与软删除无损还原视图（v0.2） | 纸感白（Light） | `apps/dostack_desktop` |
+| 13 | [13-mobile-drawer-project.jpeg](./13-mobile-drawer-project.jpeg) | Mobile 双屏：侧边抽屉导航 + 单项目视图与左滑手势（零 MCP） | Light + Dark | `apps/dostack_mobile` |
+| 14 | [14-mobile-search-settings.jpeg](./14-mobile-search-settings.jpeg) | Mobile 双屏：FTS5 全文检索 + 移动端设置页（零 MCP） | Light + Dark | `apps/dostack_mobile` |
 
 ## 研发落地校对备注
 1. **颜色与排版基准**：所有 16 项 `DoStackColors` Hex Token 均以 [dostack.md](../dostack.md#L424-L437) 与 `06-design-system-spec.jpeg` 为准；等宽元数据需开启 `FontFeature.tabularFigures()`。
-2. **设置页副文案校对**：`03-desktop-mcp-settings-light.jpeg` 中 `Full Access · 15 Tools` 卡片的副文案在实际编码时应替换为 `dostack.md` 第 6.1 节定义（包含项目与任务的软删除及恢复：`delete_project` / `restore_project` / `delete_task` / `restore_task`），不涉及终端/Shell 执行。
-3. **规范表拼写备注**：`06-design-system-spec.jpeg` 右下两处标签有细微图像渲染拼写误差（`Darckboxes` 应为 `Dark Checkboxes`，`MCP status status bar` 应为 `MCP status bar`），组件尺寸与 Token 数值均准确无误。
+2. **规范表拼写备注**：`06-design-system-spec.jpeg` 两处标签有细微图像渲染拼写误差（`Darckboxes` 应为 `Dark Checkboxes`，`MCP status status bar` 应为 `MCP status bar`），组件尺寸与 Token 数值均准确无误。
+3. **细节纠偏**：
+   - `12-desktop-trash-restore.jpeg` 右上角顶栏多渲染了一个极小机器人线框图标，编码落地时应移除以严格遵守「去 AI 味」视觉红线。
+   - `13-mobile-drawer-project.jpeg` 右机任务行中渲染了色号文字标签（`#2DD4BF` / `#E56B6F`），编码落地时仅保留 `[PR]` / `[BUG]` 语义标签。

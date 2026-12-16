@@ -24,25 +24,41 @@ Humans manage projects, tasks, bugs, and pull requests across five platforms (Wi
 
 ---
 
-## High-Fidelity Design Preview
+## High-Fidelity Design Preview (14 Screens · Full Coverage)
 
-### Desktop Main Workspace (Light & Dark)
+### Desktop Core Workspaces
 
-| Paper-White Light Mode | Carbon-Ink Dark Mode |
+| Project Workspace (Light) | Project Workspace (Dark) |
 | :---: | :---: |
 | ![Desktop Main Light](./design/01-desktop-main-light.jpeg) | ![Desktop Main Dark](./design/02-desktop-main-dark.jpeg) |
 
-### Embedded MCP Settings & Command Palette (`Cmd+K`)
-
-| Embedded MCP Server Settings | Global FTS5 Search & Project Context (`context_md`) |
+| Today Focus (Cross-Project) | Project Context (`context_md`) & Edit Dialog |
 | :---: | :---: |
-| ![Desktop MCP Settings](./design/03-desktop-mcp-settings-light.jpeg) | ![Desktop Search & Context](./design/04-desktop-search-context-light.jpeg) |
+| ![Desktop Today Focus](./design/07-desktop-today-focus-light.jpeg) | ![Desktop Project Context & Dialog](./design/08-desktop-project-context-dialog.jpeg) |
 
-### Mobile Client & Design System Spec
-
-| iOS Dual-Screen Showcase (Zero MCP Dependencies) | DoStack Design System v2.3 |
+| Command Palette (`Cmd+K` FTS5) | Trash & Soft-Delete Restore (v0.2) |
 | :---: | :---: |
-| ![Mobile Dual Screens](./design/05-mobile-dual-screens.jpeg) | ![Design System Spec](./design/06-design-system-spec.jpeg) |
+| ![Desktop Search & Context](./design/04-desktop-search-context-light.jpeg) | ![Desktop Trash & Restore](./design/12-desktop-trash-restore.jpeg) |
+
+### Desktop Settings & Native System Tray
+
+| Embedded MCP Settings (v2.4 LAN Access) | macOS System Tray Resident Menu |
+| :---: | :---: |
+| ![Desktop MCP Settings](./design/03-desktop-mcp-settings-light.jpeg) | ![Desktop System Tray](./design/09-desktop-system-tray-menu.jpeg) |
+
+| Appearance & Trilingual Instant Switch | Cloud Sync & Local SQLite Backup |
+| :---: | :---: |
+| ![Desktop Appearance & Language](./design/10-desktop-settings-appearance-language.jpeg) | ![Desktop Sync & Backup](./design/11-desktop-settings-sync-backup.jpeg) |
+
+### Mobile Client (Zero MCP Dependencies) & Design System
+
+| Today Focus & Task Detail / Quick Capture | Navigation Drawer & Project Swipe Gestures |
+| :---: | :---: |
+| ![Mobile Dual Screens](./design/05-mobile-dual-screens.jpeg) | ![Mobile Drawer & Project](./design/13-mobile-drawer-project.jpeg) |
+
+| Mobile FTS5 Search & Settings | DoStack Design System Spec |
+| :---: | :---: |
+| ![Mobile Search & Settings](./design/14-mobile-search-settings.jpeg) | ![Design System Spec](./design/06-design-system-spec.jpeg) |
 
 ---
 
