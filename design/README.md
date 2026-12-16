@@ -32,9 +32,8 @@
 
 ## 研发落地校对备注
 1. **颜色与排版基准**：所有 16 项 `DoStackColors` Hex Token 均以 [dostack.md](../dostack.md#L424-L437) 与 `06-design-system-spec.jpeg` 为准；等宽元数据需开启 `FontFeature.tabularFigures()`。
-2. **规范表拼写备注**：`06-design-system-spec.jpeg` 两处标签有细微图像渲染拼写误差（`Darckboxes` 应为 `Dark Checkboxes`，`MCP status status bar` 应为 `MCP status bar`），组件尺寸与 Token 数值均准确无误。
-3. **细节纠偏**：
+2. **细节纠偏**：
    - `12-desktop-trash-restore.jpeg` 右上角顶栏多渲染了一个极小机器人线框图标，编码落地时应移除以严格遵守「去 AI 味」视觉红线。
    - `13-mobile-drawer-project.jpeg` 右机任务行中渲染了色号文字标签（`#2DD4BF` / `#E56B6F`），编码落地时仅保留 `[PR]` / `[BUG]` 语义标签。
    - `11-desktop-settings-sync-backup.jpeg` 中云同步副标题为旧版选型（`PowerSync + Supabase`），`v1.0` 已定案为自托管 **MySQL 8 + PowerSync**，编码落地时同步更新文案。
-   - 历史出图画布标题中的草稿迭代号（如 `v2.3` / `v2.4` / `v2.5`）均统一归属为正式设计基线 **`v1.0`**。
+   - 全套 18 张高保真 UI 图与架构蓝图均已去除画布内版本号，确保长期与文档解耦。
