@@ -4,7 +4,7 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-> **Status**: Design & Architecture Phase (`v2.3`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
+> **Status**: Design & Architecture Phase (`v2.4`). Full product and technical specification is available in [`dostack.md`](./dostack.md), and 2K high-fidelity UI mockups are archived in [`design/`](./design/README.md).
 
 ---
 
@@ -66,12 +66,17 @@ dostack/
 
 - **UI & State**: Flutter, Riverpod (`StreamProvider` directly observing Drift `.watch()`)
 - **Local Storage**: Drift (SQLite `WAL` mode, UUIDv7 primary keys, soft-delete tombstones, `FTS5` with `trigram` tokenizer)
-- **Embedded MCP**: Streamable HTTP bound strictly to `127.0.0.1:48321/mcp` with Origin validation and local Bearer Token
+- **Embedded MCP**: Streamable HTTP defaulting to `127.0.0.1:48321/mcp` (Loopback Only), with optional opt-in LAN access (`0.0.0.0:48321` / interface binding) protected by private-network CIDR allowlist, constant-time Bearer Token auth, DNS Rebinding Origin checks, and rate limiting.
 - **Cloud Sync (Planned v0.1.5)**: PowerSync + Supabase incremental background sync
 
 ---
 
 ## Embedded MCP Server
+
+### Network Modes & Security
+
+- **Loopback Only (Default)**: Listens on `127.0.0.1:48321/mcp` for local agents only.
+- **Opt-In LAN Access**: Can be enabled in Desktop Settings to let other machines on your trusted local network connect via `http://<LAN_IP>:48321/mcp` (the bottom status strip clearly changes to `● MCP LAN :48321 · RO`). Protected by private-subnet/CIDR IP allowlisting (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`), mandatory 32-byte Bearer Token with constant-time comparison, anti-DNS-Rebinding `Origin` checks, and `401` failure rate limiting. For cross-network or untrusted Wi-Fi access, use Tailscale / WireGuard.
 
 ### 3-Tier Permission Matrix
 
@@ -83,7 +88,7 @@ dostack/
 
 ### Client Quick Setup
 
-The Desktop MCP settings page generates one-click configs for major AI coding agents:
+The Desktop MCP settings page generates one-click configs for major AI coding agents (toggleable between `127.0.0.1` and the detected LAN IPv4 address when LAN access is enabled):
 
 - **Codex** (`~/.codex/config.toml`):
   ```toml

@@ -4,7 +4,7 @@
 
 [English](./README.md) | **简体中文**
 
-> **当前状态**：设计与架构阶段（`v2.3`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
+> **当前状态**：设计与架构阶段（`v2.4`）。完整的产品与技术设计文档见 [`dostack.md`](./dostack.md)，全套 2K 高保真视觉设计稿归档于 [`design/`](./design/README.md)。
 
 ---
 
@@ -66,12 +66,17 @@ dostack/
 
 - **UI 与状态流**：Flutter、Riverpod（`StreamProvider` 直接订阅 Drift `.watch()`）
 - **本地存储**：Drift（SQLite `WAL` 模式、UUIDv7 主键、软删除 Tombstone、`FTS5` `trigram` 中英文全文检索）
-- **内嵌 MCP**：Streamable HTTP，强制仅监听 `127.0.0.1:48321/mcp`，具备 Origin 防护与本地 Bearer Token 校验
+- **内嵌 MCP**：Streamable HTTP，默认仅监听 `127.0.0.1:48321/mcp`（Loopback Only），支持在设置页按需开启局域网远程访问，配备私网/CIDR 白名单、恒定时间 Bearer Token 校验、防 DNS Rebinding Origin 校验与失败限流。
 - **跨端同步（规划 v0.1.5）**：PowerSync + Supabase 后台增量同步
 
 ---
 
-## 内嵌 MCP 权限矩阵与客户端接入
+## 内嵌 MCP 安全模型、权限矩阵与客户端接入
+
+### 网络模式与局域网安全防护
+
+- **仅本机回环（默认）**：监听 `127.0.0.1:48321/mcp`，仅供本机 AI 客户端接入。
+- **可选局域网访问（Opt-In）**：可在 Desktop 设置页显式开启，允许同一可信局域网内的其他设备通过 `http://<LAN_IP>:48321/mcp` 远程接入（开启后底部状态条明确切换显示 `● MCP LAN :48321 · RO`）。内置私网/CIDR 来源白名单（默认放行 `127.0.0.0/8`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`100.64.0.0/10`）、32-byte 高熵 Bearer Token 恒定时间校验、防 DNS Rebinding 跨域拦截及鉴权失败限流；跨网段或不可信网络建议配合 Tailscale / WireGuard。
 
 ### 三级权限开关
 
@@ -83,7 +88,7 @@ dostack/
 
 ### AI 客户端一键配置
 
-Desktop 设置页内置三大 AI 客户端的一键复制配置：
+Desktop 设置页内置三大 AI 客户端的一键复制配置（开启局域网模式后支持一键切换复制 `127.0.0.1` 或自动探测的局域网 IPv4 地址）：
 
 - **Codex**（`~/.codex/config.toml`）：
   ```toml

@@ -1,6 +1,6 @@
 # DoStack 產品與技術設計文檔（Design Document）
 
-> **版本**：v2.3（整合「去 AI 味」視覺設計系統）  
+> **版本**：v2.4（整合「去 AI 味」視覺設計系統與可選局域網 MCP 存取規範）  
 > **產品定位**：DoStack — *The Project-First, Agent-Ready Todo*（以專案為維度，為 AI Agent 而生的跨平台任務中樞）  
 > **支援平台**：Desktop（Windows、macOS、Ubuntu）｜Mobile（iOS、Android）  
 > **核心技術棧**：Flutter、Dart Monorepo (Melos)、Riverpod、Drift (SQLite WAL + FTS5)、Embedded MCP (Streamable HTTP)
@@ -28,7 +28,7 @@
 | **應用顯示名稱** | `DoStack` | 五端視窗標題、圖示與系統應用程式名稱 |
 | **Bundle ID / App ID** | `dev.dostack.app` | iOS、macOS、Android 統一反向域名識別碼 |
 | **Linux 套件與指令** | `dostack` | Ubuntu `.deb` / AppImage 套件名稱 |
-| **本機 MCP 端點** | `http://127.0.0.1:48321/mcp` | 僅 Desktop 端隨 App 啟動提供，採 Streamable HTTP |
+| **內嵌 MCP 端點** | `http://127.0.0.1:48321/mcp`（預設）<br>`http://<LAN_IP>:48321/mcp`（開啟局域網模式） | 僅 Desktop 端隨 App 啟動提供，採 Streamable HTTP；預設僅本機迴路，可於設定頁顯式開啟局域網存取 |
 | **MCP URI Scheme** | `dostack://` | 如 `dostack://projects`、`dostack://tasks/APP-12` |
 | **Windows 資料庫路徑** | `%APPDATA%\DoStack\dostack.sqlite` | 與 `-wal`、`-shm` 同目錄 |
 | **macOS 資料庫路徑** | `~/Library/Application Support/DoStack/dostack.sqlite` | 內嵌 HTTP 亦相容未來沙盒環境 |
@@ -72,7 +72,7 @@ dostack/
 +----------------------------------+
 | Codex / Claude Code / Antigravity|
 +----------------+-----------------+
-                 | Streamable HTTP (127.0.0.1:48321/mcp + Bearer Token)
+                 | Streamable HTTP (127.0.0.1:48321 或選開 LAN IP + Bearer Token)
                  v
 +--------------------------------------------------------+
 |              DoStack Desktop (單一行程)                 |
@@ -114,7 +114,7 @@ dostack/
    * **SQLite FTS5 全文檢索**：採用 `trigram` 分詞器，支援中英文標題、備註與 `external_ref` 檢索。
 4. **Desktop 原生系統體驗**：系統托盤常駐、點擊關閉隱藏至後台、開機靜默自啟（`--minimized`）、macOS 一體化隱藏標題欄。
 5. **五端共享外觀與多語**：去 AI 味深淺色主題即時切換（`system` / `light` / `dark`）、**簡體中文 / 繁體中文 / English** 零重啟即時切換（同步刷新桌面托盤選單）。
-6. **Desktop 內嵌 MCP（三級權限可控）**：隨 Desktop 啟動提供 `127.0.0.1:48321/mcp`，預設 `Read-Only` 檔位，設定頁提供三級權限切換、專案白名單與三大 AI 客戶端一鍵複製配置。
+6. **Desktop 內嵌 MCP（三級權限可控 + 可選局域網存取）**：隨 Desktop 啟動提供 `127.0.0.1:48321/mcp`，預設 `Read-Only` 檔位與僅本機迴路監聽；設定頁提供局域網（LAN）遠端存取開關（私網/CIDR 白名單 + 強制 Bearer Token）、三級權限切換、專案白名單與三大 AI 客戶端一鍵複製配置。
 
 ### 4.2 刻意排除項目（Non-Goals）
 * 複雜週期性任務（RRULE 展開）。
@@ -289,10 +289,13 @@ END;
 
 ## 6. 內嵌 MCP 協議與完整工作區維護（`packages/dostack_mcp_server`）
 
-### 6.1 本機安全與三級權限矩陣
-* **僅綁定本機迴路**：強制監聽 `InternetAddress.loopbackIPv4`（`127.0.0.1:48321`），絕不暴露於區網。
-* **Origin 安全校驗**：若請求包含 `Origin` 標頭且非 `localhost` / `127.0.0.1`，一律回傳 `403 Forbidden`，防範 DNS Rebinding 攻擊。
-* **本機 Bearer Token**：Desktop 首次啟動自動產生 32-byte 隨機 Token 存於本地設定，所有請求驗證 `Authorization: Bearer <token>`，支援於設定頁重新產生。
+### 6.1 網路安全模型（預設本機迴路 + 可選局域網存取）與三級權限矩陣
+* **雙模式監聽綁定（Opt-In 局域網存取）**：
+  * **Loopback Only（預設）**：強制監聽 `InternetAddress.loopbackIPv4`（`127.0.0.1:48321`），不暴露於區網。
+  * **LAN Access（顯式開啟）**：可於 Desktop 設定頁開啟「允許局域網存取（Allow LAN Access）」，原地重啟內嵌 `HttpServer`（免重啟 App）並綁定 `InternetAddress.anyIPv4`（`0.0.0.0:48321`）或指定局域網網卡 IPv4；僅建議於可信私網使用，跨網段或不可信網路建議搭配 Tailscale / WireGuard 加密通道。
+* **私網與 CIDR 來源 IP 白名單**：開啟局域網模式時，預設僅放行本機與標準私網段（`127.0.0.0/8`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`100.64.0.0/10` Tailscale 網段），並支援在設定頁收窄為指定客戶端 IP／CIDR 清單；非白名單來源一律回傳 `403 Forbidden`。
+* **防 DNS Rebinding（Origin 安全校驗）**：若請求包含 `Origin` 標頭且非 `localhost` / `127.0.0.1`，一律回傳 `403 Forbidden`，防止瀏覽器頁面透過 DNS Rebinding 存取本機或局域網 MCP。
+* **強制高熵 Bearer Token 與失敗限流**：Desktop 首次啟動自動產生 32-byte 隨機 Token 存於本地設定，所有請求皆以恆定時間比對（Constant-Time Compare）驗證 `Authorization: Bearer <token>`，支援一鍵輪換且舊 Token 立即失效。單一來源 IP 連續鑑權失敗（`401`）達閾值（如 10 次／分鐘）自動暫時封鎖 5 分鐘（`429 Too Many Requests`），設定頁同步顯示最近活躍連線 IP 與時間。
 * **Server Instructions**：初始化回應內建 512 字元內的精煉說明，引導 Codex、Claude Code 與 Antigravity 正確調用工具。
 
 **桌面端三級權限開關（動態控制 `tools/list` 暴露清單與執行攔截）**：
@@ -357,6 +360,8 @@ END;
 4. **專案白名單（Scope 隔離）邊界**：啟用白名單時，`update_project` / `delete_project` 與所有任務 Tool 嚴格受限於白名單內專案；並提供獨立勾選「允許 AI 新建專案（建立後自動加入白名單）」，預設關閉。
 
 ### 6.5 三大 AI 客戶端對接配置（Desktop 設定頁一鍵生成）
+
+> Desktop 設定頁支援一鍵切換複製「本機端點（`127.0.0.1`）」或「局域網端點（自動偵測活躍局域網 IPv4，如 `192.168.x.x`）」，以下以本機端點為例，開啟局域網模式時替換主機位址即可。
 
 * **Codex**（`~/.codex/config.toml`）：
   ```toml
@@ -438,7 +443,7 @@ DoStack 的視覺基準鎖定在 **Things 3、Linear、Zed、Apple Notes** 的�
 ### 8.3 排版、資訊密度與低調 MCP 狀態列
 * **原生字體 + 等寬元資料**：正文嚴格走各平台原生字體（macOS `SF Pro`/蘋方、Windows `Segoe UI`/微軟雅黑、Ubuntu `Inter`/`Noto Sans CJK`）；`task_key`（`APP-12`）、`external_ref`（`PR #42`）、到期日、側欄計數與端口 `:48321` 一律採用 `11–12px` 等寬字體搭配 `FontFeature.tabularFigures()` 確保縱向精準對齊。
 * **桌面緊湊密度**：桌面端任務單列高度控制在 **36px–40px**（單行可掃描 15–20 條任務）；行動端放寬至 **48px–52px** 兼顧觸控精準度。右側詳情區採無邊框文件紙張感。
-* **靜音 MCP 狀態列**：不在側欄放大型「AI 中心」入口，僅於左側欄最底部固定 **28px 高狀態條**（如 `● MCP :48321 · RO`，6px 實心點、無脈衝發光動畫），點擊直接開啟設定面板；AI 修改任務後僅於更新時間旁顯示極小單色字樣 `Updated via MCP · 2m ago`。
+* **靜音 MCP 狀態列**：不在側欄放大型「AI 中心」入口，僅於左側欄最底部固定 **28px 高狀態條**（本機模式顯示 `● MCP :48321 · RO`，開啟局域網模式時明確標示為 `● MCP LAN :48321 · RO`，6px 實心點、無脈衝發光動畫），點擊直接開啟設定面板；AI 修改任務後僅於更新時間旁顯示極小單色字樣 `Updated via MCP · 2m ago`。
 
 ### 8.4 Flutter 去 Material 3 預設感實作準則（`DoStackTheme`）
 * **禁止使用 `ColorScheme.fromSeed`**：顯式建構純中性 `ColorScheme`，杜絕 M3 薰衣草紫霧染色。
@@ -462,8 +467,8 @@ DoStack 的視覺基準鎖定在 **Things 3、Linear、Zed、Apple Notes** 的�
 
 | 平台 | 發布格式 | 關鍵注意事項 |
 | :--- | :--- | :--- |
-| **Windows** | MSIX / Inno Setup | 必須實作**單實例鎖**（防開機縮入托盤後雙擊捷徑重複啟動導致 `48321` 端口衝突，重複啟動時自動喚起已有視窗）。 |
-| **macOS** | DMG + Notarization / MAS | 托盤圖示需設 `isTemplate: true`；點擊 Dock 需正確恢復隱藏視窗。 |
-| **Ubuntu** | `.deb` / AppImage | 打包需包含 `libayatana-appindicator3-dev` 依賴以支援 GNOME 系統托盤；開機自啟寫入 `~/.config/autostart/dostack.desktop`。 |
+| **Windows** | MSIX / Inno Setup | 必須實作**單實例鎖**（防開機縮入托盤後雙擊捷徑重複啟動導致 `48321` 端口衝突，重複啟動時自動喚起已有視窗）；開啟局域網 MCP 時需於 Windows Defender 防火牆允許私人網路入站連線。 |
+| **macOS** | DMG + Notarization / MAS | 托盤圖示需設 `isTemplate: true`；點擊 Dock 需正確恢復隱藏視窗；開啟局域網 MCP 時需於系統應用防火牆放行入站連線。 |
+| **Ubuntu** | `.deb` / AppImage | 打包需包含 `libayatana-appindicator3-dev` 依賴以支援 GNOME 系統托盤；開機自啟寫入 `~/.config/autostart/dostack.desktop`；若啟用 `ufw` 且開啟局域網 MCP，需放行 `48321/tcp`。 |
 | **iOS** | App Store / TestFlight | 由 `apps/dostack_mobile` 獨立建置，零 MCP 依賴，專注離線秒開與雲端同步。 |
 | **Android** | Google Play / APK | 同 iOS，專注快速記錄、滑動手勢與背景靜默同步。 |
