@@ -2,7 +2,18 @@
 
 本目录包含基于 [dostack.md](../dostack.md)（`v1.0`）「去 AI 味／原生工业工具美學」规范，通过 Flow MCP（Nano Banana 3，2K 输出）生成的 **14 张高保真 UI 设计稿** 与 **4 张高保真系统架构图**（共 18 张 2K 视觉资产）。
 
-## 一、系统与安全架构图（4 张 · `design/diagrams/`）
+## 一、品牌 Logo 与多端图标资产（`design/logo/` · Precision Check Stack）
+
+| 文件 | 用途说明 |
+| :--- | :--- |
+| [brand-sheet.jpeg](./logo/brand-sheet.jpeg) | 方案 B（Precision Check Stack）2K 品牌展示板 |
+| [dostack-icon-dark.svg](./logo/dostack-icon-dark.svg) / [1024.png](./logo/dostack-icon-dark-1024.png) | 主应用图标（碳墨深色 `#161618` 底 + `#0F766E` 松绿勾，适用于五端打包） |
+| [dostack-icon-light.svg](./logo/dostack-icon-light.svg) / [1024.png](./logo/dostack-icon-light-1024.png) | 浅色纸白应用图标变体 |
+| [dostack-mark.svg](./logo/dostack-mark.svg) | 透明底纯图形 Mark |
+| [dostack-wordmark.svg](./logo/dostack-wordmark.svg) | 横排品牌字标组合（Mark + `DoStack`） |
+| [dostack-tray-template.svg](./logo/dostack-tray-template.svg) / [@2x.png](./logo/dostack-tray-template@2x.png) | macOS 纯黑菜单栏系统托盘模板图标（`isTemplate: true`，36×36px） |
+
+## 二、系统与安全架构图（4 张 · `design/diagrams/`）
 
 | 编号 | 文件 | 图表说明 |
 | :---: | :--- | :--- |
@@ -11,7 +22,7 @@
 | A3 | [03-data-flow-sync.jpeg](./diagrams/03-data-flow-sync.jpeg) | 端到端数据流与同步链路图（Local-First 闭环、离线上传队列、Binlog 实时下推） |
 | A4 | [04-data-security.jpeg](./diagrams/04-data-security.jpeg) | 数据安全与纵深防御架构图（本机/LAN 防护、MCP 治理、云端多租户与备份恢复） |
 
-## 二、高保真 UI 设计稿（14 张）
+## 三、高保真 UI 设计稿（14 张）
 
 | 编号 | 文件 | 视图说明 | 主题 | 对应模块 |
 | :---: | :--- | :--- | :---: | :--- |

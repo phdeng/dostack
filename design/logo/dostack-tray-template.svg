@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- DoStack macOS Menu Bar Template Icon (Pure Black #000000, isTemplate: true) -->
+  <path d="M128 380 H364 C390 380 415 390 434 409 L562 537 C582 557 568 592 540 592 H128 C102 592 80 570 80 544 V428 C80 402 102 380 128 380 Z" fill="#000000"/>
+  <rect x="80" y="684" width="864" height="204" rx="48" fill="#000000"/>
+  <path d="M566 340 L696 470 L928 238" stroke="#000000" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

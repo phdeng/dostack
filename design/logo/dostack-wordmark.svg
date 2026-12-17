@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" fill="none">
+  <!-- DoStack Horizontal Wordmark Lockup -->
+  <g transform="translate(8, 12) scale(0.138)">
+    <path d="M44 166 H214 C232 166 249 173 262 186 L352 276 C366 290 356 314 336 314 H44 C26 314 12 300 12 282 V198 C12 180 26 166 44 166 Z" fill="#18181B"/>
+    <rect x="12" y="378" width="600" height="148" rx="34" fill="#18181B"/>
+    <path d="M362 142 L458 238 L630 66" stroke="#0F766E" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="118" y="69" fill="#18181B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', sans-serif" font-size="56" font-weight="700" letter-spacing="-1.6">DoStack</text>
+</svg>

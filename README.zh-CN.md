@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./design/logo/dostack-icon-dark.svg" alt="DoStack Logo" width="64" height="64" />
+</p>
+
 # DoStack
 
 **以项目为维度、为 AI Agent 而生的跨平台本地优先任务中枢**（*The Project-First, Agent-Ready Todo*）。

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <!-- DoStack App Icon — Light Paper Mode (Precision Check Stack) -->
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="#FFFFFF"/>
+  <rect x="38" y="38" width="948" height="948" rx="218" stroke="#E5E5E3" stroke-width="12"/>
+  <!-- Top stack bar with crisp 45-degree chamfered right edge -->
+  <path d="M244 396 H414 C432 396 449 403 462 416 L552 506 C566 520 556 544 536 544 H244 C226 544 212 530 212 512 V428 C212 410 226 396 244 396 Z" fill="#18181B"/>
+  <!-- Bottom full-width stack bar -->
+  <rect x="212" y="608" width="600" height="148" rx="34" fill="#18181B"/>
+  <!-- Precision 45-degree pine-teal checkmark with clean parallel negative-space gap -->
+  <path d="M562 372 L658 468 L830 296" stroke="#0F766E" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

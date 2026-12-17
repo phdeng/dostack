@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="./design/logo/dostack-icon-dark.svg" alt="DoStack Logo" width="64" height="64" />
+</p>
+
 # DoStack
 
 **The Project-First, Agent-Ready Todo** — a cross-platform, local-first task hub organized by project context and built natively for AI coding agents via an embedded MCP server.
